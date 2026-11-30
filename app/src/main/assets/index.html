@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه‌گر میانگین - مهندس حسین زارع</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: #2b2b2b; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        
+        /* Intro Screen */
+        #intro-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #intro-screen.fade-out { opacity: 0; visibility: hidden; }
+        .intro-title {
+            font-size: 2.5rem; font-weight: 800; text-align: center;
+            background: linear-gradient(45deg, #ff4d4d, #3399ff, #2ecc71, #f1c40f);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: pulseGlow 2s infinite alternate;
+            margin-bottom: 20px; padding: 0 15px;
+        }
+        .intro-btn {
+            background: linear-gradient(135deg, #3399ff, #2ecc71);
+            color: white; border: none; padding: 14px 36px; font-size: 1.1rem;
+            font-weight: bold; border-radius: 30px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .intro-btn:active { transform: scale(0.95); }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); filter: brightness(1); }
+            100% { transform: scale(1.03); filter: brightness(1.2); }
+        }
+
+        /* Main App Container */
+        .app-card {
+            background-color: #363636; border-radius: 20px; padding: 25px;
+            width: 100%; max-width: 400px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            border: 2px solid #444; display: none;
+        }
+        .app-card.active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 20px; color: #f1c40f; }
+        
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input {
+            flex: 1; background-color: #222; border: 2px solid #555; color: #fff;
+            padding: 12px; border-radius: 10px; font-size: 1.1rem; text-align: center; outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #3399ff; }
+        
+        .btn {
+            border: none; padding: 12px 20px; border-radius: 10px; font-size: 1rem;
+            font-weight: bold; cursor: pointer; color: white; transition: filter 0.2s;
+        }
+        .btn:active { filter: brightness(0.85); }
+        .btn-add { background-color: #2ecc71; flex: 1; }
+        .btn-calc { background-color: #3399ff; width: 100%; margin-top: 5px; }
+        .btn-reset { background-color: #ff4d4d; width: 100%; margin-top: 10px; }
+
+        .numbers-box {
+            background: #222; border-radius: 10px; padding: 12px; max-height: 130px;
+            overflow-y: auto; margin-bottom: 15px; border: 1px solid #444;
+            display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
+        }
+        .number-chip {
+            background: #444; color: #f1c40f; padding: 5px 10px; border-radius: 6px;
+            font-size: 0.9rem; display: flex; align-items: center; gap: 5px;
+        }
+        .number-chip span { color: #ff4d4d; cursor: pointer; font-weight: bold; }
+
+        .result-box {
+            background: #222; border: 2px dashed #f1c40f; border-radius: 10px;
+            padding: 15px; text-align: center; margin-top: 15px;
+        }
+        .result-box h3 { color: #2ecc71; font-size: 1.2rem; margin-bottom: 5px; }
+        .result-val { font-size: 1.6rem; font-weight: bold; color: #3399ff; }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Screen -->
+    <div id="intro-screen">
+        <div class="intro-title">مهندس حسین زارع</div>
+        <button class="intro-btn" onclick="startApp()">شروع برنامه</button>
+    </div>
+
+    <!-- Main Average App -->
+    <div class="app-card" id="app-card">
+        <h1>حسابگر میانگین هوشمند</h1>
+        
+        <div class="input-group">
+            <input type="number" id="numInput" placeholder="یک عدد وارد کنید" step="any">
+            <button class="btn btn-add" onclick="addNumber()">افزودن</button>
+        </div>
+
+        <div class="numbers-box" id="numbersBox">
+            <span style="color: #888; font-size: 0.9rem; width: 100%; text-align: center;">هنوز عددی اضافه نشده است</span>
+        </div>
+
+        <button class="btn btn-calc" onclick="calculateAverage()">محاسبه میانگین</button>
+        <button class="btn btn-reset" onclick="resetAll()">پاک کردن همه</button>
+
+        <div class="result-box" id="resultBox" style="display: none;">
+            <h3>میانگین کل:</h3>
+            <div class="result-val" id="resultVal">0</div>
+        </div>
+    </div>
+
+    <script>
+        let numbers = [];
+
+        function startApp() {
+            const intro = document.getElementById('intro-screen');
+            const card = document.getElementById('app-card');
+            intro.classList.add('fade-out');
+            setTimeout(() => {
+                intro.style.display = 'none';
+                card.classList.add('active');
+            }, 600);
+        }
+
+        function addNumber() {
+            const input = document.getElementById('numInput');
+            const val = parseFloat(input.value);
+            if (isNaN(val)) {
+                alert('لطفاً یک عدد معتبر وارد کنید!');
+                return;
+            }
+            numbers.push(val);
+            input.value = '';
+            input.focus();
+            renderNumbers();
+        }
+
+        function removeNumber(index) {
+            numbers.splice(index, 1);
+            renderNumbers();
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        function renderNumbers() {
+            const box = document.getElementById('numbersBox');
+            if (numbers.length === 0) {
+                box.innerHTML = '<span style="color: #888; font-size: 0.9rem; width: 100%; text-align: center;">هنوز عددی اضافه نشده است</span>';
+                return;
+            }
+            box.innerHTML = numbers.map((n, i) => `
+                <div class="number-chip">
+                    ${n} <span onclick="removeNumber(${i})">&times;</span>
+                </div>
+            `).join('');
+        }
+
+        function calculateAverage() {
+            if (numbers.length === 0) {
+                alert('حداقل یک عدد وارد کنید!');
+                return;
+            }
+            const sum = numbers.reduce((a, b) => a + b, 0);
+            const avg = sum / numbers.length;
+            
+            const resBox = document.getElementById('resultBox');
+            const resVal = document.getElementById('resultVal');
+            resVal.innerText = Number.isInteger(avg) ? avg : avg.toFixed(4);
+            resBox.style.display = 'block';
+        }
+
+        function resetAll() {
+            numbers = [];
+            renderNumbers();
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        document.getElementById('numInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addNumber();
+        });
+    </script>
+</body>
+</html>
