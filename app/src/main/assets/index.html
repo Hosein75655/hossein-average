@@ -2,185 +2,289 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محاسبه‌گر میانگین - مهندس حسین زارع</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>واژه‌یار - چالش لغت انگلیسی</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background-color: #2b2b2b; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; user-select: none; }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+        }
+        .header {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stat-item { display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 1.1rem; }
+        .hearts { color: #f43f5e; }
+        .score { color: #38bdf8; }
+        .streak { color: #fbbf24; }
         
-        /* Intro Screen */
-        #intro-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 1000; transition: opacity 0.8s ease, visibility 0.8s ease;
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin: auto 0;
         }
-        #intro-screen.fade-out { opacity: 0; visibility: hidden; }
-        .intro-title {
-            font-size: 2.5rem; font-weight: 800; text-align: center;
-            background: linear-gradient(45deg, #ff4d4d, #3399ff, #2ecc71, #f1c40f);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: pulseGlow 2s infinite alternate;
-            margin-bottom: 20px; padding: 0 15px;
+        .level-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
         }
-        .intro-btn {
-            background: linear-gradient(135deg, #3399ff, #2ecc71);
-            color: white; border: none; padding: 14px 36px; font-size: 1.1rem;
-            font-weight: bold; border-radius: 30px; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.2s, box-shadow 0.2s;
+        .word {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            direction: ltr;
         }
-        .intro-btn:active { transform: scale(0.95); }
+        .phonetic {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            direction: ltr;
+        }
+        .pronounce-btn {
+            background: #334155;
+            border: none;
+            color: #38bdf8;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .opt-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .opt-btn.correct { background: #059669 !important; border-color: #10b981 !important; color: #fff; transform: scale(1.02); }
+        .opt-btn.wrong { background: #dc2626 !important; border-color: #ef4444 !important; color: #fff; }
 
-        @keyframes pulseGlow {
-            0% { transform: scale(1); filter: brightness(1); }
-            100% { transform: scale(1.03); filter: brightness(1.2); }
+        .footer {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 10px;
         }
-
-        /* Main App Container */
-        .app-card {
-            background-color: #363636; border-radius: 20px; padding: 25px;
-            width: 100%; max-width: 400px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-            border: 2px solid #444; display: none;
+        /* Game Over Modal */
+        #game-over-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+            text-align: center;
         }
-        .app-card.active { display: block; animation: fadeIn 0.6s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
-        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 20px; color: #f1c40f; }
-        
-        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        input {
-            flex: 1; background-color: #222; border: 2px solid #555; color: #fff;
-            padding: 12px; border-radius: 10px; font-size: 1.1rem; text-align: center; outline: none;
-            transition: border-color 0.2s;
+        .restart-btn {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4);
         }
-        input:focus { border-color: #3399ff; }
-        
-        .btn {
-            border: none; padding: 12px 20px; border-radius: 10px; font-size: 1rem;
-            font-weight: bold; cursor: pointer; color: white; transition: filter 0.2s;
-        }
-        .btn:active { filter: brightness(0.85); }
-        .btn-add { background-color: #2ecc71; flex: 1; }
-        .btn-calc { background-color: #3399ff; width: 100%; margin-top: 5px; }
-        .btn-reset { background-color: #ff4d4d; width: 100%; margin-top: 10px; }
-
-        .numbers-box {
-            background: #222; border-radius: 10px; padding: 12px; max-height: 130px;
-            overflow-y: auto; margin-bottom: 15px; border: 1px solid #444;
-            display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
-        }
-        .number-chip {
-            background: #444; color: #f1c40f; padding: 5px 10px; border-radius: 6px;
-            font-size: 0.9rem; display: flex; align-items: center; gap: 5px;
-        }
-        .number-chip span { color: #ff4d4d; cursor: pointer; font-weight: bold; }
-
-        .result-box {
-            background: #222; border: 2px dashed #f1c40f; border-radius: 10px;
-            padding: 15px; text-align: center; margin-top: 15px;
-        }
-        .result-box h3 { color: #2ecc71; font-size: 1.2rem; margin-bottom: 5px; }
-        .result-val { font-size: 1.6rem; font-weight: bold; color: #3399ff; }
     </style>
 </head>
 <body>
 
-    <!-- Intro Screen -->
-    <div id="intro-screen">
-        <div class="intro-title">مهندس حسین زارع</div>
-        <button class="intro-btn" onclick="startApp()">شروع برنامه</button>
+    <div class="header">
+        <div class="stat-item hearts">❤️ <span id="lives">5</span></div>
+        <div class="stat-item streak">🔥 <span id="streak">0</span></div>
+        <div class="stat-item score">🏆 <span id="score">0</span></div>
     </div>
 
-    <!-- Main Average App -->
-    <div class="app-card" id="app-card">
-        <h1>حسابگر میانگین هوشمند</h1>
-        
-        <div class="input-group">
-            <input type="number" id="numInput" placeholder="یک عدد وارد کنید" step="any">
-            <button class="btn btn-add" onclick="addNumber()">افزودن</button>
-        </div>
+    <div class="card">
+        <span class="level-badge" id="category">واژگان پرکاربرد ۵۰۴</span>
+        <div class="word" id="en-word">Loading...</div>
+        <div class="phonetic" id="en-phonetic">/.../</div>
+        <button class="pronounce-btn" onclick="speakWord()">🔊 تلفظ صوتی</button>
+        <div class="options-grid" id="options-container"></div>
+    </div>
 
-        <div class="numbers-box" id="numbersBox">
-            <span style="color: #888; font-size: 0.9rem; width: 100%; text-align: center;">هنوز عددی اضافه نشده است</span>
-        </div>
+    <div class="footer">
+        توسعه داده شده توسط حسین زارع | واژه‌یار
+    </div>
 
-        <button class="btn btn-calc" onclick="calculateAverage()">محاسبه میانگین</button>
-        <button class="btn btn-reset" onclick="resetAll()">پاک کردن همه</button>
-
-        <div class="result-box" id="resultBox" style="display: none;">
-            <h3>میانگین کل:</h3>
-            <div class="result-val" id="resultVal">0</div>
-        </div>
+    <div id="game-over-modal">
+        <h2 style="font-size: 2.2rem; color: #f43f5e; margin-bottom: 10px;">فرصت‌هات تموم شد!</h2>
+        <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 10px;">امتیاز نهایی شما:</p>
+        <h1 style="font-size: 3.5rem; color: #38bdf8;" id="final-score">0</h1>
+        <button class="restart-btn" onclick="restartGame()">شروع دوباره 🔄</button>
     </div>
 
     <script>
-        let numbers = [];
+        // بانک واژگان ضروری
+        const wordBank = [
+            { en: "Abandon", fa: "ترک کردن / رها کردن", phonetic: "/əˈbændən/", cat: "افعال پرکاربرد", distractors: ["قبول کردن", "فراموش کردن", "به دست آوردن"] },
+            { en: "Keen", fa: "مشتاق / تیز / مشتاقانه", phonetic: "/kiːn/", cat: "صفت‌ها", distractors: ["تنبل", "ساکت", "تاریک"] },
+            { en: "Jealous", fa: "حسود", phonetic: "/ˈdʒeləs/", cat: "صفت‌ها", distractors: ["مهربان", "عجول", "بخشنده"] },
+            { en: "Tact", fa: "تدبیر / نزاکت و درایت", phonetic: "/tækt/", cat: "اسم‌ها", distractors: ["شجاعت", "ثروت", "زور"] },
+            { en: "Oath", fa: "سوگند / قسم", phonetic: "/oʊθ/", cat: "اسم‌ها", distractors: ["دروغ", "قرارداد", "پاداش"] },
+            { en: "Vacant", fa: "خالی / بدون تصدی", phonetic: "/ˈveɪkənt/", cat: "صفت‌ها", distractors: ["شلوغ", "کامل", "سنگین"] },
+            { en: "Hardship", fa: "سختی / مشقت", phonetic: "/ˈhɑːrdʃɪp/", cat: "اسم‌ها", distractors: ["راحتی", "موفقیت", "شادی"] },
+            { en: "Gallant", fa: "دلاور / شجاع / باادب", phonetic: "/ˈɡælənt/", cat: "صفت‌ها", distractors: ["ترسو", "بی‌رحم", "کوچک"] },
+            { en: "Data", fa: "اطلاعات / داده‌ها", phonetic: "/ˈdeɪtə/", cat: "تکنولوژی", distractors: ["سخت‌افزار", "فرضیه", "ابزار"] },
+            { en: "Unaccustomed", fa: "عادت نکرده / نامأنوس", phonetic: "/ˌʌnəˈkʌstəmd/", cat: "صفت‌ها", distractors: ["آشنا", "همیشگی", "ساده"] },
+            { en: "Corrupt", fa: "فاسد / خراب کردن", phonetic: "/kəˈrʌpt/", cat: "افعال و صفت‌ها", distractors: ["پاک", "قوی", "سالم"] },
+            { en: "Vessel", fa: "کشتی / رگ / ظرف", phonetic: "/ˈvesl/", cat: "اسم‌ها", distractors: ["هواپیما", "ستون", "پارچه"] }
+        ];
 
-        function startApp() {
-            const intro = document.getElementById('intro-screen');
-            const card = document.getElementById('app-card');
-            intro.classList.add('fade-out');
-            setTimeout(() => {
-                intro.style.display = 'none';
-                card.classList.add('active');
-            }, 600);
+        let lives = 5;
+        let score = 0;
+        let streak = 0;
+        let currentWord = null;
+        let canAnswer = true;
+
+        // سیستم صدای سینتتیک Web Audio API (بدون نیاز به فایل صوتی)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq, type, duration) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
         }
 
-        function addNumber() {
-            const input = document.getElementById('numInput');
-            const val = parseFloat(input.value);
-            if (isNaN(val)) {
-                alert('لطفاً یک عدد معتبر وارد کنید!');
-                return;
+        function speakWord() {
+            if ('speechSynthesis' in window && currentWord) {
+                const utterance = new SpeechSynthesisUtterance(currentWord.en);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
             }
-            numbers.push(val);
-            input.value = '';
-            input.focus();
-            renderNumbers();
         }
 
-        function removeNumber(index) {
-            numbers.splice(index, 1);
-            renderNumbers();
-            document.getElementById('resultBox').style.display = 'none';
+        function nextQuestion() {
+            canAnswer = true;
+            currentWord = wordBank[Math.floor(Math.random() * wordBank.length)];
+            document.getElementById('en-word').textContent = currentWord.en;
+            document.getElementById('en-phonetic').textContent = currentWord.phonetic;
+            document.getElementById('category').textContent = currentWord.cat;
+
+            // گزینه‌ها
+            let options = [...currentWord.distractors, currentWord.fa];
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                container.appendChild(btn);
+            });
         }
 
-        function renderNumbers() {
-            const box = document.getElementById('numbersBox');
-            if (numbers.length === 0) {
-                box.innerHTML = '<span style="color: #888; font-size: 0.9rem; width: 100%; text-align: center;">هنوز عددی اضافه نشده است</span>';
-                return;
+        function checkAnswer(selected, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+
+            if (selected === currentWord.fa) {
+                btn.classList.add('correct');
+                playBeep(600, 'sine', 0.2); // صدای پاسخ درست
+                score += 10 + (streak * 2);
+                streak++;
+                updateStats();
+                setTimeout(nextQuestion, 1100);
+            } else {
+                btn.classList.add('wrong');
+                playBeep(200, 'square', 0.35); // صدای خطا
+                streak = 0;
+                lives--;
+                updateStats();
+
+                // نشان دادن گزینه درست
+                const allButtons = document.querySelectorAll('.opt-btn');
+                allButtons.forEach(b => {
+                    if (b.textContent === currentWord.fa) b.classList.add('correct');
+                });
+
+                if (lives <= 0) {
+                    setTimeout(showGameOver, 1200);
+                } else {
+                    setTimeout(nextQuestion, 1600);
+                }
             }
-            box.innerHTML = numbers.map((n, i) => `
-                <div class="number-chip">
-                    ${n} <span onclick="removeNumber(${i})">&times;</span>
-                </div>
-            `).join('');
         }
 
-        function calculateAverage() {
-            if (numbers.length === 0) {
-                alert('حداقل یک عدد وارد کنید!');
-                return;
-            }
-            const sum = numbers.reduce((a, b) => a + b, 0);
-            const avg = sum / numbers.length;
-            
-            const resBox = document.getElementById('resultBox');
-            const resVal = document.getElementById('resultVal');
-            resVal.innerText = Number.isInteger(avg) ? avg : avg.toFixed(4);
-            resBox.style.display = 'block';
+        function updateStats() {
+            document.getElementById('lives').textContent = lives;
+            document.getElementById('score').textContent = score;
+            document.getElementById('streak').textContent = streak;
         }
 
-        function resetAll() {
-            numbers = [];
-            renderNumbers();
-            document.getElementById('resultBox').style.display = 'none';
+        function showGameOver() {
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('game-over-modal').style.display = 'flex';
         }
 
-        document.getElementById('numInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') addNumber();
-        });
+        function restartGame() {
+            lives = 5;
+            score = 0;
+            streak = 0;
+            updateStats();
+            document.getElementById('game-over-modal').style.display = 'none';
+            nextQuestion();
+        }
+
+        window.onload = nextQuestion;
     </script>
 </body>
 </html>
