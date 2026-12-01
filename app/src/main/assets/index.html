@@ -3,143 +3,416 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>واژه‌یار</title>
+    <title>واژه‌یار - VazhehYar</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-        body { background-color: #0b1d3a; color: #fff; display: flex; flex-direction: column; min-height: 100vh; align-items: center; justify-content: space-between; padding: 20px; }
-        .header { text-align: center; margin-top: 10px; }
-        .title { font-size: 32px; font-weight: bold; color: #f9f6ee; margin-bottom: 5px; }
-        .subtitle { font-size: 14px; color: #a0c4ff; margin-bottom: 20px; }
-        
-        .stats-box { display: flex; justify-content: space-around; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 12px; width: 100%; max-width: 350px; margin-bottom: 20px; }
-        .stat-item { font-size: 15px; color: #ffd166; font-weight: bold; display: flex; align-items: center; gap: 8px; }
-        
-        .hero-box { font-size: 80px; margin-bottom: 15px; text-align: center; }
-        
-        .welcome-text { font-size: 22px; font-weight: bold; margin-bottom: 25px; color: #fff; text-align: center; }
-        
-        .btn-primary { background: linear-gradient(135deg, #ffd166, #ffb703); color: #0b1d3a; font-size: 18px; font-weight: bold; padding: 15px 40px; border: none; border-radius: 30px; width: 100%; max-width: 320px; cursor: pointer; box-shadow: 0 5px 15px rgba(255,183,3,0.3); margin-bottom: 15px; }
-        .btn-secondary { background: transparent; color: #72efdd; font-size: 16px; font-weight: bold; padding: 12px 30px; border: 2px solid #72efdd; border-radius: 30px; width: 100%; max-width: 320px; cursor: pointer; margin-bottom: 30px; }
-        
-        .nav-bar { display: flex; justify-content: space-around; width: 100%; max-width: 400px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: #6c757d; font-size: 12px; cursor: pointer; text-decoration: none; }
-        .nav-item.active { color: #ffd166; }
-        .nav-item span { margin-top: 4px; }
-        
-        .card { background: #132743; border: 1px solid #1da1f2; border-radius: 15px; padding: 20px; margin-bottom: 20px; width: 100%; max-width: 350px; text-align: center; }
-        .word-en { font-size: 28px; font-weight: bold; color: #ffd166; margin-bottom: 5px; }
-        .option-btn { background: #1d3557; color: white; border: 1px solid #457b9d; padding: 12px; border-radius: 10px; font-size: 16px; width: 100%; margin-bottom: 10px; cursor: pointer; }
+        :root {
+            --primary: #4f46e5;
+            --secondary: #06b6d4;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            padding: 16px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .container {
+            flex: 1;
+            padding: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: 80px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+        }
+
+        .lives {
+            color: var(--danger);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .score {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Card Poster */
+        .card-poster {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            border: 2px solid rgba(79, 70, 229, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .word-badge {
+            background: rgba(79, 70, 229, 0.2);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .english-word {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .word-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .option-btn.correct {
+            background: var(--success) !important;
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: var(--danger) !important;
+            color: white;
+        }
+
+        /* Words List Tab */
+        .word-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .word-item-card {
+            background: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .word-item-card .en {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .word-item-card .fa {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        /* Stats Tab */
+        .stats-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stats-card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:active {
+            opacity: 0.8;
+        }
+
+        /* Bottom Nav */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1e1b4b;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item span.icon {
+            font-size: 1.3rem;
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="title">واژه‌یار</div>
-        <div class="subtitle">هر روز چند واژه، یک قدم جلوتر</div>
-    </div>
+    <header>
+        <h1>🦉 واژه‌یار (VazhehYar)</h1>
+    </header>
 
-    <!-- Home View -->
-    <div id="home-view" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-        <div class="stats-box">
-            <div class="stat-item">🏆 رکورد: <span id="record-val">۰</span></div>
-            <div class="stat-item">📚 ۱۰۰۰ واژه</div>
+    <div class="container">
+        <!-- تب اول: بازی و آزمون -->
+        <div id="tab-game" class="tab-content active">
+            <div class="status-bar">
+                <div>امتیاز: <span id="score" class="score">0</span></div>
+                <div>جان: <span id="lives" class="lives">❤️❤️❤️❤️❤️</span></div>
+            </div>
+
+            <div class="card-poster">
+                <span class="word-badge" id="word-category">کلمه روزمره</span>
+                <div class="english-word" id="en-word">Apple</div>
+                <div class="word-hint" id="word-hint">معنی درست این واژه را انتخاب کنید:</div>
+                
+                <div class="options-grid" id="options-container"></div>
+            </div>
         </div>
 
-        <div class="hero-box">🦉</div>
-
-        <div class="welcome-text">آماده‌ای شروع کنیم؟</div>
-
-        <button class="btn-primary" onclick="startQuiz()">شروع بازی ◀</button>
-        <button class="btn-secondary" onclick="showWords()">مرور واژه‌ها 📖</button>
-    </div>
-
-    <!-- Quiz View -->
-    <div id="quiz-view" style="display: none; width: 100%; flex-direction: column; align-items: center; flex-grow: 1; justify-content: center;">
-        <div class="card">
-            <div id="q-progress" style="font-size: 14px; color: #a0c4ff; margin-bottom: 10px;">سوال ۱ از ۵</div>
-            <div class="word-en" id="current-word">Apple</div>
-            <div style="font-size: 14px; color: #adb5bd;">معنی این کلمه روزمره چیست؟</div>
+        <!-- تب دوم: لیست کلمات روزمره -->
+        <div id="tab-words" class="tab-content">
+            <h2 style="margin-bottom: 16px; font-size: 1.2rem; color: var(--secondary);">📚 بانک کلمات روزمره استاندارد</h2>
+            <div class="word-list-container" id="all-words-list"></div>
         </div>
-        <div id="options-container" style="width: 100%; max-width: 350px;"></div>
+
+        <!-- تب سوم: آمار و رکوردها -->
+        <div id="tab-stats" class="tab-content">
+            <div class="stats-card">
+                <h3>🏆 بالاترین رکورد شما</h3>
+                <div class="stat-value" id="high-score">0</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">به یادگیری کلمات جدید ادامه دهید!</p>
+                <button class="btn-primary" onclick="resetGame()">شروع مجدد بازی</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Words Review View -->
-    <div id="words-view" style="display: none; width: 100%; max-width: 350px; flex-grow: 1; text-align: center;">
-        <h2 style="color: #ffd166; margin-bottom: 15px;">لیست واژات روزمره</h2>
-        <div id="words-list" style="max-height: 300px; overflow-y: auto; text-align: right; background: #132743; padding: 15px; border-radius: 12px;"></div>
-        <button class="btn-secondary" style="margin-top: 20px;" onclick="goHome()">بازگشت به خانه</button>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <div class="nav-bar">
-        <a class="nav-item active" onclick="goHome()">
-            <span>📊 آمار</span>
-        </a>
-        <a class="nav-item" onclick="showWords()">
-            <span>📖 واژه‌ها</span>
-        </a>
-        <a class="nav-item" onclick="startQuiz()">
-            <span>🎮 بازی</span>
-        </a>
-    </div>
+    <!-- نویگیشن پایین صفحه -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('game', this)">
+            <span class="icon">🎮</span>
+            <span>بازی</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('words', this)">
+            <span class="icon">📖</span>
+            <span>کلمات</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('stats', this)">
+            <span class="icon">📊</span>
+            <span>آمار</span>
+        </button>
+    </nav>
 
     <script>
-        const everydayWords = [
-            { en: "Apple", fa: "سیب" },
-            { en: "Travel", fa: "سفر کردن" },
-            { en: "Bright", fa: "روشن" },
-            { en: "Coffee", fa: "قهوه" },
-            { en: "Friend", fa: "دوست" },
-            { en: "Morning", fa: "صبح" },
-            { en: "Book", fa: "کتاب" },
-            { en: "Water", fa: "آب" },
-            { en: "School", fa: "مدرسه" },
-            { en: "Computer", fa: "کامپیوتر" }
+        const vocabulary = [
+            { en: "Apple", fa: "سیب", category: "میوه و خوراکی" },
+            { en: "Travel", fa: "سفر کردن", category: "گردشگری" },
+            { en: "Coffee", fa: "قهوه", category: "نوشیدنی" },
+            { en: "Bright", fa: "روشن / درخشان", category: "صفت روزمره" },
+            { en: "Window", fa: "پنجره", category: "خانه" },
+            { en: "Notebook", fa: "دفتر یادداشت", category: "تحصیل" },
+            { en: "Morning", fa: "صبح", category: "زمان" },
+            { en: "Market", fa: "بازار", category: "خرید" },
+            { en: "Weather", fa: "آب و هوا", category: "محیط" },
+            { en: "Kitchen", fa: "آشپزخانه", category: "خانه" },
+            { en: "Friend", fa: "دوست", category: "ارتباطات" },
+            { en: "Bridge", fa: "پل", category: "شهری" },
+            { en: "Quiet", fa: "ساکت / آرام", category: "صفت روزمره" },
+            { en: "Summer", fa: "تابستان", category: "فصل‌ها" },
+            { en: "Library", fa: "کتابخانه", category: "آموزشی" }
         ];
 
         let score = 0;
-        let currentIdx = 0;
+        let lives = 5;
+        let highScore = localStorage.getItem('vazhehyar_highscore') || 0;
+        let currentQuestion = null;
 
-        function goHome() {
-            document.getElementById('home-view').style.display = 'flex';
-            document.getElementById('quiz-view').style.display = 'none';
-            document.getElementById('words-view').style.display = 'none';
-        }
+        document.getElementById('high-score').textContent = highScore;
 
-        function showWords() {
-            document.getElementById('home-view').style.display = 'none';
-            document.getElementById('quiz-view').style.display = 'none';
-            document.getElementById('words-view').style.display = 'flex';
-            
-            const listDiv = document.getElementById('words-list');
-            listDiv.innerHTML = everydayWords.map(w => `<div style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between;"><span style="color:#ffd166">${w.en}</span><span style="color:#72efdd">${w.fa}</span></div>`).join('');
-        }
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
 
-        function startQuiz() {
-            document.getElementById('home-view').style.display = 'none';
-            document.getElementById('words-view').style.display = 'none';
-            document.getElementById('quiz-view').style.display = 'flex';
-            score = 0;
-            currentIdx = 0;
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            if (currentIdx >= 5) {
-                alert('آفرین! بازی تمام شد. امتیاز شما: ' + score);
-                document.getElementById('record-val').innerText = score;
-                goHome();
-                return;
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(120, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
             }
-            
-            const item = everydayWords[Math.floor(Math.random() * everydayWords.length)];
-            document.getElementById('current-word').innerText = item.en;
-            document.getElementById('q-progress').innerText = `سوال ${currentIdx + 1} از ۵`;
+        }
 
-            let options = [item.fa];
-            while(options.length < 3) {
-                let rand = everydayWords[Math.floor(Math.random() * everydayWords.length)].fa;
-                if(!options.includes(rand)) options.push(rand);
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btnElement.classList.add('active');
+            if (tabId === 'words') { renderWordList(); }
+        }
+
+        function renderWordList() {
+            const container = document.getElementById('all-words-list');
+            container.innerHTML = '';
+            vocabulary.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'word-item-card';
+                card.innerHTML = `<span class="en">${item.en}</span><span class="fa">${item.fa}</span>`;
+                container.appendChild(card);
+            });
+        }
+
+        function nextQuestion() {
+            if (lives <= 0) { gameOver(); return; }
+            currentQuestion = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+            document.getElementById('en-word').textContent = currentQuestion.en;
+            document.getElementById('word-category').textContent = currentQuestion.category;
+
+            let options = [currentQuestion.fa];
+            while (options.length < 4) {
+                let randomWord = vocabulary[Math.floor(Math.random() * vocabulary.length)].fa;
+                if (!options.includes(randomWord)) { options.push(randomWord); }
             }
             options.sort(() => Math.random() - 0.5);
 
@@ -148,15 +421,57 @@
             options.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
-                btn.innerText = opt;
-                btn.onclick = () => {
-                    if(opt === item.fa) score += 20;
-                    currentIdx++;
-                    loadQuestion();
-                };
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
                 container.appendChild(btn);
             });
         }
+
+        function checkAnswer(selectedOption, btnElement) {
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.onclick = null);
+
+            if (selectedOption === currentQuestion.fa) {
+                btnElement.classList.add('correct');
+                score += 10;
+                playSound('correct');
+                document.getElementById('score').textContent = score;
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem('vazhehyar_highscore', highScore);
+                    document.getElementById('high-score').textContent = highScore;
+                }
+                setTimeout(nextQuestion, 900);
+            } else {
+                btnElement.classList.add('wrong');
+                buttons.forEach(b => { if (b.textContent === currentQuestion.fa) b.classList.add('correct'); });
+                lives--;
+                playSound('wrong');
+                updateLivesDisplay();
+                setTimeout(nextQuestion, 1400);
+            }
+        }
+
+        function updateLivesDisplay() {
+            let hearts = '';
+            for (let i = 0; i < 5; i++) { hearts += (i < lives) ? '❤️' : '🖤'; }
+            document.getElementById('lives').textContent = hearts;
+        }
+
+        function gameOver() {
+            alert(`بازی تمام شد!\nامتیاز نهایی شما: ${score}`);
+            resetGame();
+        }
+
+        function resetGame() {
+            score = 0;
+            lives = 5;
+            document.getElementById('score').textContent = score;
+            updateLivesDisplay();
+            nextQuestion();
+        }
+
+        nextQuestion();
     </script>
 </body>
 </html>
