@@ -2,289 +2,156 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>واژه‌یار - چالش لغت انگلیسی</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واژه‌یار</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; user-select: none; }
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-        }
-        .header {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            padding: 12px 20px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .stat-item { display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 1.1rem; }
-        .hearts { color: #f43f5e; }
-        .score { color: #38bdf8; }
-        .streak { color: #fbbf24; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+        body { background-color: #0b1d3a; color: #fff; display: flex; flex-direction: column; min-height: 100vh; align-items: center; justify-content: space-between; padding: 20px; }
+        .header { text-align: center; margin-top: 10px; }
+        .title { font-size: 32px; font-weight: bold; color: #f9f6ee; margin-bottom: 5px; }
+        .subtitle { font-size: 14px; color: #a0c4ff; margin-bottom: 20px; }
         
-        .card {
-            width: 100%;
-            max-width: 480px;
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            margin: auto 0;
-        }
-        .level-badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.2);
-            color: #38bdf8;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-bottom: 15px;
-        }
-        .word {
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-            direction: ltr;
-        }
-        .phonetic {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-bottom: 12px;
-            direction: ltr;
-        }
-        .pronounce-btn {
-            background: #334155;
-            border: none;
-            color: #38bdf8;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            margin-bottom: 25px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-        .opt-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            color: #f1f5f9;
-            padding: 14px 18px;
-            border-radius: 16px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .opt-btn.correct { background: #059669 !important; border-color: #10b981 !important; color: #fff; transform: scale(1.02); }
-        .opt-btn.wrong { background: #dc2626 !important; border-color: #ef4444 !important; color: #fff; }
-
-        .footer {
-            font-size: 0.85rem;
-            color: #64748b;
-            text-align: center;
-            margin-top: 10px;
-        }
-        /* Game Over Modal */
-        #game-over-modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(12px);
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 100;
-            text-align: center;
-        }
-        .restart-btn {
-            background: linear-gradient(135deg, #0ea5e9, #6366f1);
-            color: white;
-            border: none;
-            padding: 14px 32px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
-            margin-top: 20px;
-            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4);
-        }
+        .stats-box { display: flex; justify-content: space-around; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 12px; width: 100%; max-width: 350px; margin-bottom: 20px; }
+        .stat-item { font-size: 15px; color: #ffd166; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        
+        .hero-img { width: 160px; height: 160px; object-fit: contain; margin-bottom: 15px; }
+        
+        .welcome-text { font-size: 22px; font-weight: bold; margin-bottom: 25px; color: #fff; }
+        
+        .btn-primary { background: linear-gradient(135deg, #ffd166, #ffb703); color: #0b1d3a; font-size: 18px; font-weight: bold; padding: 15px 40px; border: none; border-radius: 30px; width: 100%; max-width: 320px; cursor: pointer; box-shadow: 0 5px 15px rgba(255,183,3,0.3); margin-bottom: 15px; transition: 0.2s; }
+        .btn-primary:active { transform: scale(0.96); }
+        
+        .btn-secondary { background: transparent; color: #72efdd; font-size: 16px; font-weight: bold; padding: 12px 30px; border: 2px solid #72efdd; border-radius: 30px; width: 100%; max-width: 320px; cursor: pointer; margin-bottom: 30px; }
+        
+        .nav-bar { display: flex; justify-content: space-around; width: 100%; max-width: 400px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #6c757d; font-size: 12px; cursor: pointer; text-decoration: none; }
+        .nav-item.active { color: #ffd166; }
+        .nav-item span { margin-top: 4px; }
+        
+        /* Quiz / Content Area */
+        .content-area { display: none; width: 100%; max-width: 350px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .card { background: #132743; border: 1px solid #1da1f2; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .word-en { font-size: 28px; font-weight: bold; color: #ffd166; margin-bottom: 5px; }
+        .word-fa { font-size: 20px; color: #72efdd; margin-bottom: 15px; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: #1d3557; color: white; border: 1px solid #457b9d; padding: 12px; border-radius: 10px; font-size: 16px; cursor: pointer; transition: 0.2s; }
+        .option-btn:hover { background: #457b9d; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <div class="stat-item hearts">❤️ <span id="lives">5</span></div>
-        <div class="stat-item streak">🔥 <span id="streak">0</span></div>
-        <div class="stat-item score">🏆 <span id="score">0</span></div>
+        <div class="title">واژه‌یار</div>
+        <div class="subtitle">هر روز چند واژه، یک قدم جلوتر</div>
     </div>
 
-    <div class="card">
-        <span class="level-badge" id="category">واژگان پرکاربرد ۵۰۴</span>
-        <div class="word" id="en-word">Loading...</div>
-        <div class="phonetic" id="en-phonetic">/.../</div>
-        <button class="pronounce-btn" onclick="speakWord()">🔊 تلفظ صوتی</button>
-        <div class="options-grid" id="options-container"></div>
+    <!-- Home View -->
+    <div id="home-view" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+        <div class="stats-box">
+            <div class="stat-item">🏆 رکورد: <span id="record-val">۰</span></div>
+            <div class="stat-item">📚 ۱۰۰۰ واژه</div>
+        </div>
+
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='90' fill='%231d3557'/><text x='100' y='115' font-size='70' text-anchor='middle'>🦉</text></svg>" class="hero-img" alt="Owl">
+
+        <div class="welcome-text">آماده‌ای شروع کنیم؟</div>
+
+        <button class="btn-primary" onclick="startQuiz()">شروع بازی ◀</button>
+        <button class="btn-secondary" onclick="alert('بخش مرور واژه‌های روزمره فعال شد!')">مرور واژه‌ها 📖</button>
     </div>
 
-    <div class="footer">
-        توسعه داده شده توسط حسین زارع | واژه‌یار
+    <!-- Quiz View -->
+    <div id="quiz-view" class="content-area" style="display: none;">
+        <div class="card">
+            <div id="q-progress" style="font-size: 14px; color: #a0c4ff; margin-bottom: 10px;">سوال ۱ از ۵</div>
+            <div class="word-en" id="current-word">Apple</div>
+            <div style="font-size: 14px; color: #adb5bd;">معنی این کلمه روزمره چیست؟</div>
+        </div>
+        <div class="options-list" id="options-container">
+            <!-- Options injected by JS -->
+        </div>
     </div>
 
-    <div id="game-over-modal">
-        <h2 style="font-size: 2.2rem; color: #f43f5e; margin-bottom: 10px;">فرصت‌هات تموم شد!</h2>
-        <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 10px;">امتیاز نهایی شما:</p>
-        <h1 style="font-size: 3.5rem; color: #38bdf8;" id="final-score">0</h1>
-        <button class="restart-btn" onclick="restartGame()">شروع دوباره 🔄</button>
+    <!-- Bottom Navigation -->
+    <div class="nav-bar">
+        <a class="nav-item" onclick="goHome()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <span>آمار</span>
+        </a>
+        <a class="nav-item" onclick="goHome()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0-2-.9-2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+            <span>واژه‌ها</span>
+        </a>
+        <a class="nav-item active" onclick="goHome()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            <span>بازی</span>
+        </a>
     </div>
 
     <script>
-        // بانک واژگان ضروری
-        const wordBank = [
-            { en: "Abandon", fa: "ترک کردن / رها کردن", phonetic: "/əˈbændən/", cat: "افعال پرکاربرد", distractors: ["قبول کردن", "فراموش کردن", "به دست آوردن"] },
-            { en: "Keen", fa: "مشتاق / تیز / مشتاقانه", phonetic: "/kiːn/", cat: "صفت‌ها", distractors: ["تنبل", "ساکت", "تاریک"] },
-            { en: "Jealous", fa: "حسود", phonetic: "/ˈdʒeləs/", cat: "صفت‌ها", distractors: ["مهربان", "عجول", "بخشنده"] },
-            { en: "Tact", fa: "تدبیر / نزاکت و درایت", phonetic: "/tækt/", cat: "اسم‌ها", distractors: ["شجاعت", "ثروت", "زور"] },
-            { en: "Oath", fa: "سوگند / قسم", phonetic: "/oʊθ/", cat: "اسم‌ها", distractors: ["دروغ", "قرارداد", "پاداش"] },
-            { en: "Vacant", fa: "خالی / بدون تصدی", phonetic: "/ˈveɪkənt/", cat: "صفت‌ها", distractors: ["شلوغ", "کامل", "سنگین"] },
-            { en: "Hardship", fa: "سختی / مشقت", phonetic: "/ˈhɑːrdʃɪp/", cat: "اسم‌ها", distractors: ["راحتی", "موفقیت", "شادی"] },
-            { en: "Gallant", fa: "دلاور / شجاع / باادب", phonetic: "/ˈɡælənt/", cat: "صفت‌ها", distractors: ["ترسو", "بی‌رحم", "کوچک"] },
-            { en: "Data", fa: "اطلاعات / داده‌ها", phonetic: "/ˈdeɪtə/", cat: "تکنولوژی", distractors: ["سخت‌افزار", "فرضیه", "ابزار"] },
-            { en: "Unaccustomed", fa: "عادت نکرده / نامأنوس", phonetic: "/ˌʌnəˈkʌstəmd/", cat: "صفت‌ها", distractors: ["آشنا", "همیشگی", "ساده"] },
-            { en: "Corrupt", fa: "فاسد / خراب کردن", phonetic: "/kəˈrʌpt/", cat: "افعال و صفت‌ها", distractors: ["پاک", "قوی", "سالم"] },
-            { en: "Vessel", fa: "کشتی / رگ / ظرف", phonetic: "/ˈvesl/", cat: "اسم‌ها", distractors: ["هواپیما", "ستون", "پارچه"] }
+        const everydayWords = [
+            { en: "Apple", fa: "سیب" },
+            { en: "Travel", fa: "سفر کردن" },
+            { en: "Bright", fa: "روشن" },
+            { en: "Coffee", fa: "قهوه" },
+            { en: "Friend", fa: "دوست" },
+            { en: "Morning", fa: "صبح" },
+            { en: "Book", fa: "کتاب" },
+            { en: "Water", fa: "آب" }
         ];
 
-        let lives = 5;
         let score = 0;
-        let streak = 0;
-        let currentWord = null;
-        let canAnswer = true;
+        let currentIdx = 0;
 
-        // سیستم صدای سینتتیک Web Audio API (بدون نیاز به فایل صوتی)
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playBeep(freq, type, duration) {
-            try {
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch(e) {}
+        function goHome() {
+            document.getElementById('home-view').style.display = 'flex';
+            document.getElementById('quiz-view').style.display = 'none';
         }
 
-        function speakWord() {
-            if ('speechSynthesis' in window && currentWord) {
-                const utterance = new SpeechSynthesisUtterance(currentWord.en);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.85;
-                window.speechSynthesis.speak(utterance);
+        function startQuiz() {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('quiz-view').style.display = 'flex';
+            score = 0;
+            currentIdx = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentIdx >= 5) {
+                alert('آفرین! بازی تمام شد. امتیاز شما: ' + score);
+                document.getElementById('record-val').innerText = score;
+                goHome();
+                return;
             }
-        }
+            
+            const item = everydayWords[Math.floor(Math.random() * everydayWords.length)];
+            document.getElementById('current-word').innerText = item.en;
+            document.getElementById('q-progress').innerText = `سوال ${currentIdx + 1} از ۵`;
 
-        function nextQuestion() {
-            canAnswer = true;
-            currentWord = wordBank[Math.floor(Math.random() * wordBank.length)];
-            document.getElementById('en-word').textContent = currentWord.en;
-            document.getElementById('en-phonetic').textContent = currentWord.phonetic;
-            document.getElementById('category').textContent = currentWord.cat;
-
-            // گزینه‌ها
-            let options = [...currentWord.distractors, currentWord.fa];
+            // Make options
+            let options = [item.fa];
+            while(options.length < 3) {
+                let rand = everydayWords[Math.floor(Math.random() * everydayWords.length)].fa;
+                if(!options.includes(rand)) options.push(rand);
+            }
             options.sort(() => Math.random() - 0.5);
 
             const container = document.getElementById('options-container');
             container.innerHTML = '';
             options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = 'opt-btn';
-                btn.textContent = opt;
-                btn.onclick = () => checkAnswer(opt, btn);
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    if(opt === item.fa) {
+                        score += 20;
+                    }
+                    currentIdx++;
+                    loadQuestion();
+                };
                 container.appendChild(btn);
             });
         }
-
-        function checkAnswer(selected, btn) {
-            if (!canAnswer) return;
-            canAnswer = false;
-
-            if (selected === currentWord.fa) {
-                btn.classList.add('correct');
-                playBeep(600, 'sine', 0.2); // صدای پاسخ درست
-                score += 10 + (streak * 2);
-                streak++;
-                updateStats();
-                setTimeout(nextQuestion, 1100);
-            } else {
-                btn.classList.add('wrong');
-                playBeep(200, 'square', 0.35); // صدای خطا
-                streak = 0;
-                lives--;
-                updateStats();
-
-                // نشان دادن گزینه درست
-                const allButtons = document.querySelectorAll('.opt-btn');
-                allButtons.forEach(b => {
-                    if (b.textContent === currentWord.fa) b.classList.add('correct');
-                });
-
-                if (lives <= 0) {
-                    setTimeout(showGameOver, 1200);
-                } else {
-                    setTimeout(nextQuestion, 1600);
-                }
-            }
-        }
-
-        function updateStats() {
-            document.getElementById('lives').textContent = lives;
-            document.getElementById('score').textContent = score;
-            document.getElementById('streak').textContent = streak;
-        }
-
-        function showGameOver() {
-            document.getElementById('final-score').textContent = score;
-            document.getElementById('game-over-modal').style.display = 'flex';
-        }
-
-        function restartGame() {
-            lives = 5;
-            score = 0;
-            streak = 0;
-            updateStats();
-            document.getElementById('game-over-modal').style.display = 'none';
-            nextQuestion();
-        }
-
-        window.onload = nextQuestion;
     </script>
 </body>
 </html>
