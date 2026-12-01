@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'ir.hosseinzare.average'
+    namespace 'ir.hosseinzare.vazhehyar'
     compileSdk 34
 
     defaultConfig {
-        applicationId "ir.hosseinzare.average"
+        applicationId "ir.hosseinzare.vazhehyar"
         minSdk 21
         targetSdk 34
         versionCode 1

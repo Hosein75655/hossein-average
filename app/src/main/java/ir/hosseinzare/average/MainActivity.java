@@ -1,4 +1,4 @@
-package ir.hosseinzare.average;
+package ir.hosseinzare.vazhehyar;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
